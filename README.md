@@ -6,14 +6,14 @@ A decision engine for a fictional company (Northwind Gadgets). It reads a policy
 
 ## Run locally
 
-```bash
+bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows   (Mac/Linux: source .venv/bin/activate)
 pip install -r requirements-dev.txt
 python -m uvicorn app.main:app --reload
-```
 
-Open http://127.0.0.1:8000 . Run the tests with `python -m pytest -q`.
+
+**Live demo:** https://klymb-decision-engine.onrender.com Run the tests with `python -m pytest -q`.
 
 ## How a case is decided (first match wins)
 
@@ -32,7 +32,7 @@ Rules live in `app/engine.py`; the window sizes are in `data/policy.json`.
 ## API
 
 | Method | Path | Purpose |
-------------------------------
+|---|---|---|
 | POST | `/api/decide` | Decide one case. Body: `message`, `request_date`, optional `customer_id`, `order_id`, `case_id`, `overrides`, and optional full `policy` / `records` |
 | GET | `/api/run-all` | Run the 27 bundled paired cases |
 | GET | `/api/cases`, `/api/policy`, `/api/records`, `/api/actions` | Data and the simulated action log |
@@ -45,12 +45,6 @@ Example response fields: `case_id`, `decision`, `reason_code`, `evidence_ids`, `
 - **Inputs:** `data/policy.json` (rules + policy IDs), `data/records.json` (orders, exception register, charges, defect reports), `data/cases.json` (27 paired test cases with expected results).
 - **Outputs:** the JSON above, plus a simulated action (`issue_refund`, `send_rejection_notice`, `send_information_request`, `create_review_ticket`). Nothing real is sent or charged.
 
-## Deploy on Render (free)
-
-1. Push this repo to GitHub (public).
-2. Render: New > Web Service > connect the repo. `render.yaml` sets the build and start commands.
-3. Open the URL once before judging, because the free plan sleeps when idle.
-
 ## Disclosure
 
 - Built from scratch during the hackathon window with AI coding assistance (Claude). Nothing was pre-built.
@@ -62,4 +56,5 @@ Example response fields: `case_id`, `decision`, `reason_code`, `evidence_ids`, `
 - **Automated tests:** 62 pytest tests, all passing (`python -m pytest -q`).
 - **Paired cases:** 27 bundled cases (same wording, different facts), run from the app with the "Run all cases" button.
 
-##img here
+![Pytest results](screenshots/tests.png)
+![Run all cases](screenshots/run-all.png)
