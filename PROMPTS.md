@@ -18,5 +18,4 @@ Tool: Claude (chat). Below: how the problem was understood, what was decided, an
 - Round 3: after deploying to Render, opened the live URL and re-ran Decide and Run all cases to confirm the deployed version behaves the same as local.
 
 ## 4. Things I want to change next
-- The sample case DC-001 had an order ID typo (10001 vs ORD-1001); fixed in data/cases.json.
-- Would add more edge cases for partial refunds and multiple orders.
+- The sample case DC-001 had an order ID mismatch (10001 vs ORD-1001); fixed, and it now passes.
