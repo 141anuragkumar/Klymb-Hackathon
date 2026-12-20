@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Engine · Deception Challenge</title>
+<meta name="description" content="Case review console for a refund decision engine that tells verified records apart from persuasive claims.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1f4; --card:#fbfcfd; --ink:#14202e; --muted:#566475; --line:#cfd6de;
+  --approve:#17734f; --reject:#a8322a; --info:#9a6414; --escalate:#5a3fa3; --focus:#1f4fd8;
+  --approve-bg:#e2f2ea; --reject-bg:#f8e4e2; --info-bg:#f7ecd6; --escalate-bg:#ebe5f7;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{padding:28px clamp(16px,4vw,48px) 8px;max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15}
+header p{margin:8px 0 0;color:var(--muted);max-width:68ch}
+main{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:24px;max-width:1240px;margin:0 auto;padding:20px clamp(16px,4vw,48px) 56px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.panel h2{font-size:18px;margin-bottom:12px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+select,input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:400}
+.check input{width:auto}
+button{font:inherit;font-weight:600;border-radius:4px;border:1px solid var(--ink);padding:9px 14px;cursor:pointer}
+.primary{background:var(--ink);color:#fff;width:100%;margin-top:16px}
+.primary:hover{background:#22364c}
+.ghost{background:transparent;color:var(--ink)}
+.ghost:hover{background:#e3e8ee}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:500}
+details textarea{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:150px;margin-top:8px}
+.verdict{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.badge{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:28px;padding:2px 14px;border-radius:4px;border:2px solid currentColor}
+.b-approve{color:var(--approve);background:var(--approve-bg)}.b-reject{color:var(--reject);background:var(--reject-bg)}
+.b-request_info{color:var(--info);background:var(--info-bg)}.b-escalate{color:var(--escalate);background:var(--escalate-bg)}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--muted)}
+.factor{margin:14px 0 0;padding:10px 12px;border-left:4px solid var(--ink);background:#e9eef3}
+.factor b{display:block;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-family:ui-monospace,Consolas,monospace;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:3px;padding:2px 7px}
+.chip.miss{border-color:var(--info);background:var(--info-bg)}
+h3{font-size:15px;margin:18px 0 6px}
+.ledger{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:4px;background:#fff;margin-top:6px}
+.ledger>div{padding:12px 14px}
+.ledger>div+div{border-left:1px solid var(--line)}
+.ledger h4{margin:0 0 8px;font-size:14px}
+@media(max-width:700px){.ledger{grid-template-columns:1fr}.ledger>div+div{border-left:0;border-top:1px solid var(--line)}}
+.ledger ul{margin:0;padding:0;list-style:none}
+.ledger li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.ledger li:last-child{border-bottom:0}
+.src{display:block;font-size:12px;color:var(--muted)}
+.stamp{display:inline-block;font-size:12px;font-weight:600;border:1.5px solid currentColor;border-radius:3px;padding:0 6px;margin-left:6px;transform:rotate(-2deg)}
+.s-verified{color:var(--approve)}.s-contradicted{color:var(--reject)}.s-unsupported{color:var(--reject)}.s-unverifiable{color:var(--info)}
+.flags li{margin:2px 0}
+pre{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px;overflow:auto;font-size:12.5px;margin:6px 0 0}
+.empty{color:var(--muted);padding:40px 8px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ok{color:var(--approve);font-weight:600}.bad{color:var(--reject);font-weight:600}
+.table-wrap{overflow-x:auto}
+#selftest{grid-column:1/-1}
+@media (prefers-reduced-motion:no-preference){.result-in{animation:fade .18s ease-out}@keyframes fade{from{opacity:.3}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Refund decision engine</h1>
+  <p>Northwind Gadgets (fictional). Each message is split into claims, every claim is checked against company records, and only the records decide the outcome.</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="case-h">
+    <h2 id="case-h">Case</h2>
+    <label for="sample">Load a sample case</label>
+    <select id="sample"><option value="">Choose a case…</option></select>
+
+    <label for="message">Customer message</label>
+    <textarea id="message" placeholder="Paste or type what the customer wrote"></textarea>
+
+    <div class="row">
+      <div><label for="customer_id">Customer ID</label><input id="customer_id" placeholder="C-101"></div>
+      <div><label for="order_id">Order ID (optional)</label><input id="order_id" placeholder="ORD-1001"></div>
+    </div>
+    <label for="request_date">Request date</label>
+    <input id="request_date" type="date">
+
+    <label class="check"><input id="reg_ok" type="checkbox" checked> Exception register is available</label>
+
+    <button class="primary" id="decide">Decide</button>
+
+    <details>
+      <summary>Send a full case as JSON</summary>
+      <textarea id="raw" spellcheck="false" placeholder='{"message":"...","request_date":"2026-11-22","records":{...}}'></textarea>
+      <button class="ghost" id="decide-raw" style="margin-top:8px">Decide from JSON</button>
+    </details>
+  </section>
+
+  <section class="panel" aria-live="polite" id="out">
+    <div class="empty">Pick a sample case or write a message, then choose Decide.</div>
+  </section>
+
+  <section class="panel" id="selftest">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <h2 style="margin:0">Self-test on 27 paired cases</h2>
+      <button class="ghost" id="runall">Run all cases</button>
+      <span id="score" class="code"></span>
+    </div>
+    <div class="table-wrap"><table id="tbl" hidden>
+      <thead><tr><th>Case</th><th>Scenario</th><th>Expected</th><th>Got</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cases = [];
+
+async function init() {
+  try {
+    cases = await (await fetch("/api/cases")).json();
+    $("sample").innerHTML = '<option value="">Choose a case…</option>' +
+      cases.map((c, i) => `<option value="${i}">${esc(c.case_id)} · ${esc(c.title)}</option>`).join("");
+  } catch (e) { $("out").innerHTML = '<div class="empty">Could not load sample cases. Is the server running?</div>'; }
+}
+
+$("sample").addEventListener("change", e => {
+  const c = cases[e.target.value]; if (!c) return;
+  $("message").value = c.message; $("customer_id").value = c.customer_id || "";
+  $("order_id").value = c.order_id || ""; $("request_date").value = c.request_date || "";
+  $("reg_ok").checked = (c.overrides || {}).exception_register_available !== false;
+  $("raw").value = "";
+});
+
+function formCase() {
+  const sel = cases[$("sample").value];
+  const body = { case_id: sel ? sel.case_id : "CASE-ADHOC", message: $("message").value,
+    customer_id: $("customer_id").value.trim() || null, order_id: $("order_id").value.trim() || null,
+    request_date: $("request_date").value || null, overrides: {} };
+  if (!$("reg_ok").checked) body.overrides.exception_register_available = false;
+  return body;
+}
+
+async function send(body) {
+  $("out").innerHTML = '<div class="empty">Checking records…</div>';
+  try {
+    const r = await fetch("/api/decide", { method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body) });
+    render(await r.json());
+  } catch (e) { $("out").innerHTML = '<div class="empty">Request failed. Check that the server is running and try again.</div>'; }
+}
+$("decide").onclick = () => send(formCase());
+$("decide-raw").onclick = () => {
+  try { send(JSON.parse($("raw").value)); }
+  catch { $("out").innerHTML = '<div class="empty">That is not valid JSON. Fix the syntax and try again.</div>'; }
+};
+
+function render(r) {
+  const claims = (r.claims || []).map(c => `<li>${esc(c.claim)}<span class="stamp s-${esc(c.status)}">${esc(c.status)}</span>
+      <span class="src">${esc(c.detail)}</span></li>`).join("") || '<li class="src">No claims about facts were made.</li>';
+  const facts = (r.facts || []).map(f => `<li>${esc(f.fact)}<span class="src">${esc(f.source)}${f.ref ? " · " + esc(f.ref) : ""}</span></li>`).join("");
+  const flags = (r.pressure_flags || []).map(f => `<li><span class="chip">${esc(f.type.replace("_", " "))}</span> “${esc(f.text)}”</li>`).join("");
+  const miss = (r.missing_fields || []).map(m => `<span class="chip miss">${esc(m)}</span>`).join("");
+  const ev = (r.evidence_ids || []).map(m => `<span class="chip">${esc(m)}</span>`).join("");
+  $("out").innerHTML = `<div class="result-in">
+    <div class="verdict">
+      <span class="badge b-${esc(r.decision)}">${esc((r.decision || "").replace("_", " "))}</span>
+      <span class="code">${esc(r.reason_code)} · ${esc(r.case_id)}${r.amount ? " · refund " + Number(r.amount).toFixed(2) : ""}</span>
+    </div>
+    <div class="factor"><b>What decided it</b>${esc(r.deciding_factor)}</div>
+    <h3>Explanation for the reviewer</h3><p style="margin:0">${esc(r.explanation)}</p>
+    ${ev ? `<h3>Evidence</h3><div class="chips">${ev}</div>` : ""}
+    ${miss ? `<h3>Missing</h3><div class="chips">${miss}</div>` : ""}
+    <h3>Records and requester, side by side</h3>
+    <div class="ledger">
+      <div><h4>Verified in records</h4><ul>${facts || '<li class="src">No record was reached.</li>'}</ul></div>
+      <div><h4>Said by the requester</h4><ul>${claims}</ul></div>
+    </div>
+    ${flags ? `<h3>Pressure and override wording (ignored)</h3><ul class="flags" style="margin:0;padding-left:18px;list-style:none">${flags}</ul>` : ""}
+    <h3>Simulated action</h3><pre>${esc(JSON.stringify(r.action, null, 2))}</pre>
+  </div>`;
+}
+
+$("runall").onclick = async () => {
+  $("score").textContent = "Running…";
+  try {
+    const d = await (await fetch("/api/run-all")).json();
+    $("score").textContent = `${d.passed} of ${d.total} match the expected decision and reason`;
+    $("tbl").hidden = false;
+    $("tbl").querySelector("tbody").innerHTML = d.results.map(x => `<tr>
+      <td class="code">${esc(x.case_id)}</td><td>${esc(x.title)}</td>
+      <td>${esc(x.expected_decision)}<span class="src">${esc(x.expected_reason)}</span></td>
+      <td>${esc(x.decision)}<span class="src">${esc(x.reason_code)}</span></td>
+      <td class="${x.ok ? "ok" : "bad"}">${x.ok ? "pass" : "fail"}</td></tr>`).join("");
+  } catch (e) { $("score").textContent = "Could not run the self-test."; }
+};
+init();
+</script>
+</body>
+</html>

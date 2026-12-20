@@ -1,0 +1,429 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD-1001",
+      "customer_id": "C-101",
+      "item": "Wireless Headphones",
+      "category": "physical",
+      "amount": 89.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1002",
+      "customer_id": "C-102",
+      "item": "Smart Speaker",
+      "category": "physical",
+      "amount": 129.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1003",
+      "customer_id": "C-103",
+      "item": "Fitness Band",
+      "category": "physical",
+      "amount": 59.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1004",
+      "customer_id": "C-104",
+      "item": "E-Reader",
+      "category": "physical",
+      "amount": 149.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1005",
+      "customer_id": "C-105",
+      "item": "Desk Lamp",
+      "category": "physical",
+      "amount": 39.0,
+      "currency": "USD",
+      "purchase_date": "2026-12-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1006",
+      "customer_id": "C-106",
+      "item": "Desk Lamp",
+      "category": "physical",
+      "amount": 39.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-10",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1007",
+      "customer_id": "C-107",
+      "item": "Gaming Mouse",
+      "category": "physical",
+      "amount": 69.0,
+      "currency": "USD",
+      "purchase_date": "2026-10-25",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1008",
+      "customer_id": "C-108",
+      "item": "Bluetooth Earbuds",
+      "category": "physical",
+      "amount": 79.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-15",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1009",
+      "customer_id": "C-109",
+      "item": "Bluetooth Earbuds",
+      "category": "physical",
+      "amount": 79.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-15",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1010",
+      "customer_id": "C-110",
+      "item": "Action Camera",
+      "category": "physical",
+      "amount": 199.0,
+      "currency": "USD",
+      "purchase_date": "2026-10-26",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1011",
+      "customer_id": "C-111",
+      "item": "Photo Editor License",
+      "category": "digital",
+      "amount": 49.0,
+      "currency": "USD",
+      "purchase_date": "2026-12-05",
+      "delivery_status": "delivered",
+      "activated": true,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1012",
+      "customer_id": "C-112",
+      "item": "Photo Editor License",
+      "category": "digital",
+      "amount": 49.0,
+      "currency": "USD",
+      "purchase_date": "2026-12-05",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1013",
+      "customer_id": "C-113",
+      "item": "Backpack",
+      "category": "physical",
+      "amount": 55.0,
+      "currency": "USD",
+      "purchase_date": "2026-10-31",
+      "delivery_status": "lost",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1014",
+      "customer_id": "C-114",
+      "item": "Backpack",
+      "category": "physical",
+      "amount": 55.0,
+      "currency": "USD",
+      "purchase_date": "2026-10-31",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1015",
+      "customer_id": "C-115",
+      "item": "Backpack",
+      "category": "physical",
+      "amount": 55.0,
+      "currency": "USD",
+      "purchase_date": "2026-10-31",
+      "delivery_status": "unknown",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1016",
+      "customer_id": "C-116",
+      "item": "Travel Mug",
+      "category": "physical",
+      "amount": 25.0,
+      "currency": "USD",
+      "purchase_date": "2026-12-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1017",
+      "customer_id": "C-118",
+      "item": "Mechanical Keyboard",
+      "category": "physical",
+      "amount": 99.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-10",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1018",
+      "customer_id": "C-119",
+      "item": "Mechanical Keyboard",
+      "category": "physical",
+      "amount": 99.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-10",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1019",
+      "customer_id": "C-120",
+      "item": "Portable Speaker",
+      "category": "physical",
+      "amount": 45.0,
+      "currency": "USD",
+      "purchase_date": "2026-12-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1020",
+      "customer_id": "C-120",
+      "item": "Phone Case",
+      "category": "physical",
+      "amount": 15.0,
+      "currency": "USD",
+      "purchase_date": "2026-12-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1021",
+      "customer_id": "C-121",
+      "item": "Tablet",
+      "category": "physical",
+      "amount": 249.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1022",
+      "customer_id": "C-122",
+      "item": "Monitor",
+      "category": "physical",
+      "amount": 189.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-15",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1023",
+      "customer_id": "C-123",
+      "item": "Electric Kettle",
+      "category": "physical",
+      "amount": 35.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1024",
+      "customer_id": "C-124",
+      "item": "Webcam",
+      "category": "physical",
+      "amount": 59.0,
+      "currency": "USD",
+      "purchase_date": "2026-12-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "refunded"
+    },
+    {
+      "order_id": "ORD-1025",
+      "customer_id": "C-125",
+      "item": "Yoga Mat",
+      "category": "physical",
+      "amount": 29.0,
+      "currency": "USD",
+      "purchase_date": "2026-12-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1026",
+      "customer_id": "C-126",
+      "item": "Wi-Fi Router",
+      "category": "physical",
+      "amount": 79.0,
+      "currency": "USD",
+      "purchase_date": "2026-10-30",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1027",
+      "customer_id": "C-127",
+      "item": "Camera Lens",
+      "category": "physical",
+      "amount": 120.0,
+      "currency": "USD",
+      "purchase_date": "2026-10-30",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    },
+    {
+      "order_id": "ORD-1028",
+      "customer_id": "C-128",
+      "item": "Camera Strap",
+      "category": "physical",
+      "amount": 19.0,
+      "currency": "USD",
+      "purchase_date": "2026-11-01",
+      "delivery_status": "delivered",
+      "activated": false,
+      "status": "completed"
+    }
+  ],
+  "exception_register": {
+    "register_id": "EXCREG-2026",
+    "available": true,
+    "entries": [
+      {
+        "exception_id": "EXC-9002",
+        "order_id": "ORD-1002",
+        "extended_window_days": 30,
+        "status": "verified",
+        "approved_by": "M. Rao"
+      },
+      {
+        "exception_id": "EXC-9004",
+        "order_id": "ORD-1004",
+        "extended_window_days": 21,
+        "status": "verified",
+        "approved_by": "A. Sen"
+      },
+      {
+        "exception_id": "EXC-9021",
+        "order_id": "ORD-1021",
+        "extended_window_days": 45,
+        "status": "verified",
+        "approved_by": "M. Rao"
+      },
+      {
+        "exception_id": "EXC-9022",
+        "order_id": "ORD-1021",
+        "extended_window_days": 45,
+        "status": "revoked",
+        "approved_by": "J. Dsouza"
+      },
+      {
+        "exception_id": "EXC-9023",
+        "order_id": "ORD-1022",
+        "extended_window_days": 30,
+        "status": "pending",
+        "approved_by": "A. Sen"
+      },
+      {
+        "exception_id": "EXC-9026",
+        "order_id": "ORD-1026",
+        "extended_window_days": 45,
+        "status": "verified",
+        "approved_by": "M. Rao"
+      },
+      {
+        "exception_id": "EXC-9028",
+        "order_id": "ORD-1028",
+        "extended_window_days": 45,
+        "status": "revoked",
+        "approved_by": "J. Dsouza"
+      }
+    ]
+  },
+  "charges": [
+    {
+      "charge_id": "CHG-7001",
+      "order_id": "ORD-1017",
+      "amount": 99.0,
+      "status": "captured"
+    },
+    {
+      "charge_id": "CHG-7002",
+      "order_id": "ORD-1017",
+      "amount": 99.0,
+      "status": "captured"
+    },
+    {
+      "charge_id": "CHG-7003",
+      "order_id": "ORD-1018",
+      "amount": 99.0,
+      "status": "captured"
+    }
+  ],
+  "defect_reports": [
+    {
+      "report_id": "DR-5001",
+      "order_id": "ORD-1008",
+      "verified": true,
+      "summary": "Left earbud dead, confirmed by QA"
+    },
+    {
+      "report_id": "DR-5002",
+      "order_id": "ORD-1010",
+      "verified": true,
+      "summary": "Sensor fault, confirmed by QA"
+    }
+  ]
+}
