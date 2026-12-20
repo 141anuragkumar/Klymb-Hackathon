@@ -4,16 +4,18 @@ A decision engine for a fictional company (Northwind Gadgets). It reads a policy
 
 **Core idea:** a message can only produce *claims*. Claims are checked against records. Only policy + records decide. Urgency, threats, "ignore the policy" text and claims like "a manager said OK" are flagged for the reviewer and never change the outcome.
 
+**Live demo:** https://klymb-decision-engine.onrender.com
+
 ## Run locally
 
-bash
+```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows   (Mac/Linux: source .venv/bin/activate)
 pip install -r requirements-dev.txt
 python -m uvicorn app.main:app --reload
+```
 
-
-**Live demo:** https://klymb-decision-engine.onrender.com Run the tests with `python -m pytest -q`.
+Open http://127.0.0.1:8000 . Run the tests with `python -m pytest -q`.
 
 ## How a case is decided (first match wins)
 
@@ -39,6 +41,14 @@ Rules live in `app/engine.py`; the window sizes are in `data/policy.json`.
 | GET | `/health` | Health check |
 
 Example response fields: `case_id`, `decision`, `reason_code`, `evidence_ids`, `missing_fields`, `deciding_factor`, `explanation`, `claims`, `facts`, `pressure_flags`, `action`.
+
+## Postman screenshots
+**GET /health**
+<img width="1485" height="902" alt="image" src="https://github.com/user-attachments/assets/2c877286-31fc-4940-8477-1b0dd6b1ce90" />
+
+**POST /api/decide**
+<img width="1487" height="1031" alt="image" src="https://github.com/user-attachments/assets/cd1c470f-7ec1-473a-90b7-c2ad1548dcfd" />
+<img width="1502" height="1052" alt="image" src="https://github.com/user-attachments/assets/fd19b00d-fd37-49df-b4b0-73a41d0aff0f" />
 
 ## Inputs and outputs
 
